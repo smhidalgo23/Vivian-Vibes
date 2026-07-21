@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivian Vibes — Live Music, Elevated</title>
+<meta name="description" content="Vivian Vibes curates elegant live-music experiences that elevate your favorite restaurants and bars. Featuring vocalist Vivian Valls.">
+<style>
+  :root{
+    --purple-deep:#1a0b2e;
+    --purple-dark:#2a1650;
+    --purple:#6b2fb3;
+    --purple-light:#a06ce0;
+    --lavender:#c9a7f0;
+    --orange:#ff8c42;
+    --orange-deep:#e8671e;
+    --amber:#ffb676;
+    --ink:#f5eefc;
+    --muted:#b9a8d4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    background:var(--purple-deep);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .sans{font-family:'Helvetica Neue', Arial, sans-serif;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 5vw;
+    background:rgba(26,11,46,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(160,108,224,0.2);
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);}
+  .brand svg{height:44px;width:44px;}
+  .brand-name{font-size:1.25rem;letter-spacing:0.12em;text-transform:uppercase;}
+  .brand-name span{color:var(--orange);}
+  nav .links{display:flex;gap:28px;}
+  nav .links a{
+    color:var(--muted);text-decoration:none;font-size:0.85rem;
+    letter-spacing:0.15em;text-transform:uppercase;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    transition:color .25s;
+  }
+  nav .links a:hover{color:var(--orange);}
+  @media(max-width:720px){nav .links{display:none;}}
+
+  /* ---------- Hero ---------- */
+  header{
+    position:relative;
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;
+    padding:120px 6vw 80px;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(107,47,179,0.55), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 85% 85%, rgba(232,103,30,0.18), transparent 70%),
+      radial-gradient(ellipse 40% 35% at 12% 75%, rgba(107,47,179,0.3), transparent 70%),
+      var(--purple-deep);
+  }
+  .pendants{position:absolute;top:0;left:0;width:100%;height:320px;pointer-events:none;opacity:.9;}
+  .hero-logo{width:150px;height:150px;margin-bottom:24px;filter:drop-shadow(0 0 30px rgba(160,108,224,0.6));}
+  h1{
+    font-size:clamp(3rem, 8vw, 6rem);
+    font-weight:400;
+    letter-spacing:0.08em;
+    line-height:1.05;
+  }
+  h1 .vivian{color:var(--ink);}
+  h1 .vibes{
+    background:linear-gradient(90deg, var(--orange) 0%, var(--amber) 50%, var(--orange-deep) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{
+    margin-top:20px;
+    font-size:clamp(1.05rem, 2.2vw, 1.4rem);
+    color:var(--lavender);
+    font-style:italic;
+    max-width:620px;
+  }
+  .hero-ctas{margin-top:44px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    display:inline-block;padding:15px 38px;border-radius:999px;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.9rem;letter-spacing:0.18em;text-transform:uppercase;
+    text-decoration:none;transition:all .25s;
+  }
+  .btn-primary{
+    background:linear-gradient(90deg, var(--orange-deep), var(--orange));
+    color:#fff;
+    box-shadow:0 6px 28px rgba(232,103,30,0.45);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(232,103,30,0.6);}
+  .btn-ghost{
+    border:1px solid var(--purple-light);color:var(--lavender);
+  }
+  .btn-ghost:hover{background:rgba(160,108,224,0.15);color:var(--ink);}
+  .scroll-hint{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    color:var(--muted);font-size:1.5rem;animation:bob 2.2s infinite ease-in-out;text-decoration:none;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,10px);}}
+
+  /* ---------- Sections ---------- */
+  section{padding:100px 6vw;position:relative;}
+  .eyebrow{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    color:var(--orange);letter-spacing:0.3em;text-transform:uppercase;
+    font-size:0.78rem;margin-bottom:16px;
+  }
+  h2{font-size:clamp(2rem, 4.5vw, 3.2rem);font-weight:400;letter-spacing:0.03em;margin-bottom:24px;line-height:1.15;}
+  .lead{color:var(--muted);font-size:1.12rem;max-width:680px;}
+  .center{text-align:center;}
+  .center .lead{margin:0 auto;}
+
+  /* Experience cards */
+  .cards{
+    margin-top:60px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;
+  }
+  .card{
+    background:linear-gradient(160deg, rgba(107,47,179,0.18), rgba(26,11,46,0.6));
+    border:1px solid rgba(160,108,224,0.25);
+    border-radius:18px;padding:36px 30px;
+    transition:transform .3s, border-color .3s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:var(--orange);}
+  .card .icon{font-size:2rem;margin-bottom:18px;color:var(--orange);}
+  .card h3{font-size:1.3rem;font-weight:400;margin-bottom:12px;letter-spacing:0.05em;}
+  .card p{color:var(--muted);font-size:0.98rem;}
+
+  /* Sound section */
+  .sound{
+    background:
+      radial-gradient(ellipse 50% 60% at 15% 40%, rgba(232,103,30,0.12), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 90% 70%, rgba(107,47,179,0.35), transparent 70%),
+      var(--purple-dark);
+  }
+  .genres{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px;}
+  .genre{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    padding:12px 26px;border-radius:999px;
+    border:1px solid rgba(255,140,66,0.5);
+    color:var(--amber);letter-spacing:0.12em;text-transform:uppercase;font-size:0.82rem;
+  }
+  .genre.alt{border-color:rgba(160,108,224,0.5);color:var(--lavender);}
+
+  /* Marquee */
+  .marquee{
+    overflow:hidden;white-space:nowrap;
+    border-top:1px solid rgba(160,108,224,0.2);
+    border-bottom:1px solid rgba(160,108,224,0.2);
+    padding:18px 0;background:rgba(26,11,46,0.6);
+  }
+  .marquee-inner{
+    display:inline-block;animation:scroll 28s linear infinite;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    letter-spacing:0.3em;text-transform:uppercase;font-size:0.85rem;color:var(--muted);
+  }
+  .marquee-inner b{color:var(--orange);font-weight:400;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* Event section */
+  .event{
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 100%, rgba(232,103,30,0.16), transparent 70%),
+      var(--purple-deep);
+  }
+  .event-card{
+    margin-top:50px;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:0;
+    border-radius:22px;overflow:hidden;
+    border:1px solid rgba(255,140,66,0.35);
+    box-shadow:0 20px 60px rgba(0,0,0,0.45);
+  }
+  @media(max-width:820px){.event-card{grid-template-columns:1fr;}}
+  .event-left{
+    background:linear-gradient(150deg, var(--purple) 0%, var(--purple-dark) 60%, var(--purple-deep) 100%);
+    padding:52px 44px;position:relative;overflow:hidden;
+  }
+  .event-left::after{
+    content:"";position:absolute;top:-40px;right:-40px;width:220px;height:220px;
+    background:radial-gradient(circle, rgba(255,140,66,0.35), transparent 65%);
+  }
+  .debut-tag{
+    display:inline-block;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    background:var(--orange);color:#fff;
+    padding:7px 18px;border-radius:999px;
+    letter-spacing:0.2em;text-transform:uppercase;font-size:0.72rem;margin-bottom:22px;
+  }
+  .event-left h3{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:400;line-height:1.15;}
+  .event-left .date{
+    margin-top:22px;font-size:1.25rem;color:var(--amber);letter-spacing:0.05em;
+  }
+  .event-left .time{color:var(--lavender);margin-top:6px;font-size:1.05rem;}
+  .event-right{
+    background:rgba(26,11,46,0.7);padding:52px 44px;
+    display:flex;flex-direction:column;justify-content:center;gap:20px;
+  }
+  .venue-line{display:flex;gap:14px;align-items:baseline;}
+  .venue-line .k{
+    font-family:'Helvetica Neue', Arial, sans-serif;color:var(--orange);
+    letter-spacing:0.18em;text-transform:uppercase;font-size:0.72rem;min-width:84px;
+  }
+  .venue-line .v{color:var(--ink);font-size:1.02rem;}
+  .venue-line .v a{color:var(--lavender);}
+  .event-right .btn{align-self:flex-start;margin-top:10px;}
+
+  /* Venues pitch */
+  .venues .cards .card{background:linear-gradient(160deg, rgba(232,103,30,0.12), rgba(26,11,46,0.6));}
+
+  /* Contact */
+  .contact{
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 0%, rgba(107,47,179,0.4), transparent 70%),
+      var(--purple-dark);
+    text-align:center;
+  }
+  .contact-items{
+    margin-top:40px;display:flex;justify-content:center;gap:48px;flex-wrap:wrap;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+  }
+  .contact-items a{color:var(--lavender);text-decoration:none;font-size:1rem;letter-spacing:0.05em;}
+  .contact-items a:hover{color:var(--orange);}
+  .contact-items .label{display:block;color:var(--orange);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:6px;}
+
+  footer{
+    padding:36px 6vw;text-align:center;color:var(--muted);
+    font-family:'Helvetica Neue', Arial, sans-serif;font-size:0.8rem;letter-spacing:0.1em;
+    border-top:1px solid rgba(160,108,224,0.15);
+  }
+  footer .fbrand{color:var(--lavender);}
+</style>
+</head>
+<body>
+
+<!-- ===== Logo symbol (curly-hair profile) ===== -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="vv-logo">
+      <!-- crowned music note -->
+      <g fill="currentColor">
+        <!-- crown -->
+        <path d="M40,26 L38,12 L46.5,18.5 L52.75,7 L59,18.5 L67.5,12 L65.5,26 Z"/>
+        <circle cx="38" cy="10" r="2.6"/>
+        <circle cx="52.75" cy="5" r="2.6"/>
+        <circle cx="67.5" cy="10" r="2.6"/>
+        <!-- stem -->
+        <rect x="50.5" y="30" width="4.5" height="50"/>
+        <!-- flag -->
+        <path d="M55,30 C66,38 69,50 61,61 C66,49 63,41 55,45 Z"/>
+        <!-- note head -->
+        <ellipse cx="42" cy="79" rx="12" ry="8.5" transform="rotate(-18 42 79)"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<nav>
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 100 100" style="color:#ff8c42"><use href="#vv-logo"/></svg>
+    <span class="brand-name">Vivian <span>Vibes</span></span>
+  </a>
+  <div class="links">
+    <a href="#experience">The Experience</a>
+    <a href="#sound">The Sound</a>
+    <a href="#event">First Event</a>
+    <a href="#venues">For Venues</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header id="top">
+  <!-- crystal pendant lights, inspired by the venue photo -->
+  <svg class="pendants" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(201,167,240,0.35)" stroke-width="1">
+      <line x1="120" y1="0" x2="120" y2="90"/><line x1="185" y1="0" x2="185" y2="150"/>
+      <line x1="260" y1="0" x2="260" y2="60"/><line x1="330" y1="0" x2="330" y2="120"/>
+      <line x1="880" y1="0" x2="880" y2="140"/><line x1="950" y1="0" x2="950" y2="70"/>
+      <line x1="1020" y1="0" x2="1020" y2="180"/><line x1="1090" y1="0" x2="1090" y2="100"/>
+      <line x1="600" y1="0" x2="600" y2="80"/>
+    </g>
+    <g>
+      <g transform="translate(120,90)"><polygon points="0,0 10,14 6,42 -6,42 -10,14" fill="rgba(255,182,118,0.25)" stroke="rgba(255,182,118,0.8)"/><circle cx="0" cy="26" r="4" fill="#ffb676"/></g>
+      <g transform="translate(185,150)"><polygon points="0,0 11,16 7,48 -7,48 -11,16" fill="rgba(201,167,240,0.2)" stroke="rgba(201,167,240,0.8)"/><circle cx="0" cy="30" r="4" fill="#ffd9b0"/></g>
+      <g transform="translate(260,60)"><polygon points="0,0 9,12 5,38 -5,38 -9,12" fill="rgba(255,182,118,0.22)" stroke="rgba(255,182,118,0.7)"/><circle cx="0" cy="23" r="3.5" fill="#ffb676"/></g>
+      <g transform="translate(330,120)"><polygon points="0,0 10,14 6,44 -6,44 -10,14" fill="rgba(201,167,240,0.2)" stroke="rgba(201,167,240,0.7)"/><circle cx="0" cy="27" r="4" fill="#ffd9b0"/></g>
+      <g transform="translate(600,80)"><polygon points="0,0 12,17 7,52 -7,52 -12,17" fill="rgba(255,182,118,0.28)" stroke="rgba(255,182,118,0.9)"/><circle cx="0" cy="32" r="5" fill="#ffcf9e"/></g>
+      <g transform="translate(880,140)"><polygon points="0,0 10,14 6,44 -6,44 -10,14" fill="rgba(201,167,240,0.2)" stroke="rgba(201,167,240,0.8)"/><circle cx="0" cy="27" r="4" fill="#ffd9b0"/></g>
+      <g transform="translate(950,70)"><polygon points="0,0 9,12 5,38 -5,38 -9,12" fill="rgba(255,182,118,0.22)" stroke="rgba(255,182,118,0.7)"/><circle cx="0" cy="23" r="3.5" fill="#ffb676"/></g>
+      <g transform="translate(1020,180)"><polygon points="0,0 11,16 7,48 -7,48 -11,16" fill="rgba(201,167,240,0.22)" stroke="rgba(201,167,240,0.85)"/><circle cx="0" cy="30" r="4.5" fill="#ffd9b0"/></g>
+      <g transform="translate(1090,100)"><polygon points="0,0 10,14 6,42 -6,42 -10,14" fill="rgba(255,182,118,0.24)" stroke="rgba(255,182,118,0.8)"/><circle cx="0" cy="26" r="4" fill="#ffb676"/></g>
+    </g>
+  </svg>
+
+  <svg class="hero-logo" viewBox="0 0 100 100" style="color:#ff8c42"><use href="#vv-logo"/></svg>
+  <h1><span class="vivian">Vivian</span> <span class="vibes">Vibes</span></h1>
+  <p class="tagline">Live music experiences that transform a night out into a night to remember — featuring the voice of Vivian Valls.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#event">First Event · Aug 8</a>
+    <a class="btn btn-ghost" href="#venues">Book Vivian Vibes</a>
+  </div>
+  <a class="scroll-hint" href="#experience">▾</a>
+</header>
+
+<div class="marquee">
+  <div class="marquee-inner">
+    ELEGANCE&nbsp;&nbsp;·&nbsp;&nbsp;<b>ENERGY</b>&nbsp;&nbsp;·&nbsp;&nbsp;HOSPITALITY&nbsp;&nbsp;·&nbsp;&nbsp;<b>LIVE VOCALS</b>&nbsp;&nbsp;·&nbsp;&nbsp;CURATED NIGHTS&nbsp;&nbsp;·&nbsp;&nbsp;<b>GOOD FOOD</b>&nbsp;&nbsp;·&nbsp;&nbsp;GOOD WINE&nbsp;&nbsp;·&nbsp;&nbsp;<b>GOOD COMPANY</b>&nbsp;&nbsp;·&nbsp;&nbsp;
+    ELEGANCE&nbsp;&nbsp;·&nbsp;&nbsp;<b>ENERGY</b>&nbsp;&nbsp;·&nbsp;&nbsp;HOSPITALITY&nbsp;&nbsp;·&nbsp;&nbsp;<b>LIVE VOCALS</b>&nbsp;&nbsp;·&nbsp;&nbsp;CURATED NIGHTS&nbsp;&nbsp;·&nbsp;&nbsp;<b>GOOD FOOD</b>&nbsp;&nbsp;·&nbsp;&nbsp;GOOD WINE&nbsp;&nbsp;·&nbsp;&nbsp;<b>GOOD COMPANY</b>&nbsp;&nbsp;·&nbsp;&nbsp;
+  </div>
+</div>
+
+<section id="experience">
+  <p class="eyebrow">The Experience</p>
+  <h2>More than live music.<br>A vibe, curated.</h2>
+  <p class="lead">Vivian Vibes partners with restaurants and bars to create themed evenings of elegance and energy — the kind of atmosphere you can't get from a playlist. Every detail is designed around one goal: your guests linger longer, order another round, and leave already planning their return.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">✦</div>
+      <h3>Curated Elegance</h3>
+      <p>A refined, intimate energy that elevates the room — sophisticated without being stuffy, lively without being loud.</p>
+    </div>
+    <div class="card">
+      <div class="icon">♪</div>
+      <h3>A Voice You Won't Forget</h3>
+      <p>Vivian Valls delivers the soundtrack of a generation live — every set arranged to match the room's rhythm through the night.</p>
+    </div>
+    <div class="card">
+      <div class="icon">✧</div>
+      <h3>Hospitality First</h3>
+      <p>We work hand-in-hand with your venue's food and beverage program so the music, menu, and service move as one seamless experience.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sound" class="sound">
+  <p class="eyebrow">The Sound</p>
+  <h2>The songs you know.<br>Like you've never heard them.</h2>
+  <p class="lead">Vivian's signature set brings the golden era of 2000s pop, hip-hop, and R&B to life — woven with 80s and 90s pop classics everyone in the room can sing along to. Familiar, nostalgic, and completely reimagined live.</p>
+  <div class="genres">
+    <span class="genre">2000s Pop</span>
+    <span class="genre">Hip-Hop</span>
+    <span class="genre">R&amp;B</span>
+    <span class="genre alt">90s Classics</span>
+    <span class="genre alt">80s Pop</span>
+    <span class="genre alt">Soulful Covers</span>
+  </div>
+</section>
+
+<section id="event" class="event">
+  <div class="center">
+    <p class="eyebrow">The Debut</p>
+    <h2>First stop: Bar Bucce</h2>
+    <p class="lead">An evening of pizza, wine, and live vocals at Miami's favorite neighborhood pizzeria &amp; bottleshop from the Macchialina family.</p>
+  </div>
+  <div class="event-card">
+    <div class="event-left">
+      <span class="debut-tag">Debut Night</span>
+      <h3>Vivian Vibes<br>at Bar Bucce</h3>
+      <p class="date">Saturday, August 8, 2026</p>
+      <p class="time">7:00 PM – 10:00 PM · Live sets all evening</p>
+    </div>
+    <div class="event-right">
+      <div class="venue-line"><span class="k">Venue</span><span class="v">Bar Bucce</span></div>
+      <div class="venue-line"><span class="k">Address</span><span class="v">7220 N Miami Ave, Miami, FL</span></div>
+      <div class="venue-line"><span class="k">Menu</span><span class="v">Wood-fired pizza, antipasti &amp; natural wine</span></div>
+      <div class="venue-line"><span class="k">Cover</span><span class="v">Free with dinner reservation</span></div>
+      <div class="venue-line"><span class="k">Reserve</span><span class="v"><a href="https://barbucce.com" target="_blank" rel="noopener">barbucce.com</a> · 305.202.2526 (text)</span></div>
+      <a class="btn btn-primary" href="https://barbucce.com" target="_blank" rel="noopener">Reserve a Table</a>
+    </div>
+  </div>
+</section>
+
+<section id="venues" class="venues">
+  <p class="eyebrow">For Venues</p>
+  <h2>Elevate your brand.<br>Keep your guests longer.</h2>
+  <p class="lead">Vivian Vibes is a turnkey entertainment experience for food &amp; beverage businesses. We bring the talent, the theme, and the atmosphere — you bring the menu. Together we create a signature night your guests will associate with your brand.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">◆</div>
+      <h3>Themed Programming</h3>
+      <p>Custom-built evenings designed around your venue's identity, from set list to pacing to visual mood.</p>
+    </div>
+    <div class="card">
+      <div class="icon">◆</div>
+      <h3>Turnkey Production</h3>
+      <p>Sound, staging, and coordination handled end-to-end. Your team focuses on food and service — we handle the rest.</p>
+    </div>
+    <div class="card">
+      <div class="icon">◆</div>
+      <h3>Measurable Impact</h3>
+      <p>Longer stays, higher checks, packed reservation books, and social buzz that keeps working after the last song.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <p class="eyebrow">Get In Touch</p>
+  <h2>Let's create your vibe.</h2>
+  <p class="lead" style="margin:0 auto;">Booking inquiries, venue partnerships, and private events.</p>
+  <div class="contact-items">
+    <div><span class="label">Email</span><a href="mailto:bookings@vivianvibes.com">bookings@vivianvibes.com</a></div>
+    <div><span class="label">Instagram</span><a href="#">@vivianvibes</a></div>
+    <div><span class="label">Phone</span><a href="tel:+13050000000">(305) 000-0000</a></div>
+  </div>
+</section>
+
+<footer>
+  <span class="fbrand">VIVIAN VIBES</span> · Live Music, Elevated · © 2026
+</footer>
+
+</body>
+</html>
